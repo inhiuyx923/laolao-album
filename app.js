@@ -158,6 +158,71 @@ function downloadTextFile(filename, text, mimeType = "text/plain;charset=utf-8")
   URL.revokeObjectURL(url);
 }
 
+function memoryDownloadName(memory) {
+  const extension = memory.type === "video" ? "mp4" : "jpg";
+  return `记忆_${memory.date}_${memory.location}.${extension}`.replace(/[\\/:*?"<>|]/g, "_");
+}
+
+function memoryMimeType(memory, blob) {
+  if (blob.type) return blob.type;
+  return memory.type === "video" ? "video/mp4" : "image/jpeg";
+}
+
+function saveBlobWithDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function openMediaFallback(memory) {
+  window.open(memory.mediaUrl, "_blank", "noopener");
+  makeToast(memory.type === "video"
+    ? "已打开视频，请用手机分享菜单保存到相册"
+    : "已打开图片，请长按保存到相册");
+}
+
+async function shareMemoryFile(memory, blob, filename) {
+  if (!navigator.share || !navigator.canShare || typeof File === "undefined") {
+    return false;
+  }
+  const file = new File([blob], filename, { type: memoryMimeType(memory, blob) });
+  if (!navigator.canShare({ files: [file] })) {
+    return false;
+  }
+  await navigator.share({
+    files: [file],
+    title: filename,
+  });
+  return true;
+}
+
+async function downloadMemory(memory) {
+  const filename = memoryDownloadName(memory);
+  makeToast(memory.type === "video" ? "正在准备视频..." : "正在准备图片...");
+  try {
+    const response = await fetch(memory.mediaUrl);
+    if (!response.ok) throw new Error("文件读取失败");
+    const blob = await response.blob();
+    if (await shareMemoryFile(memory, blob, filename)) {
+      makeToast("请在系统面板里选择保存到相册", "success");
+      return;
+    }
+    saveBlobWithDownload(blob, filename);
+    makeToast("下载已开始", "success");
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      makeToast("已取消保存");
+      return;
+    }
+    openMediaFallback(memory);
+  }
+}
+
 function persistChangeLog() {
   localStorage.setItem("laolao-admin-change-log", JSON.stringify(state.admin.changeLog));
 }
@@ -571,7 +636,6 @@ function renderModal() {
     return `<div class="modal" aria-hidden="true"></div>`;
   }
   const nav = modalNavigation(memory);
-  const downloadName = `记忆_${memory.date}_${memory.location}.${memory.type === "video" ? "mp4" : "jpg"}`.replace(/[\\/:*?"<>|]/g, "_");
   return `
     <div class="modal open" role="dialog" aria-modal="true">
       <div class="modal-backdrop" data-action="close-modal"></div>
@@ -579,7 +643,7 @@ function renderModal() {
         <div class="modal-toolbar">
           <div class="modal-actions">
             <button class="modal-tool" type="button" data-action="open-edit" data-id="${escapeHtml(memory.id)}" title="修改">${icon("edit")} 修改</button>
-            <a class="modal-tool" href="${escapeHtml(memory.mediaUrl)}" download="${escapeHtml(downloadName)}" title="下载">${icon("download")} 下载</a>
+            <button class="modal-tool" type="button" data-action="download-memory" data-id="${escapeHtml(memory.id)}" title="下载">${icon("download")} 下载</button>
           </div>
           <button class="modal-close" type="button" data-action="close-modal" title="关闭" aria-label="关闭"><span aria-hidden="true">×</span> 关闭</button>
         </div>
@@ -956,6 +1020,11 @@ document.addEventListener("click", (event) => {
   if (action === "open-memory") {
     state.activeMemoryId = target.dataset.id;
     render();
+  }
+  if (action === "download-memory") {
+    const memory = state.memories.find((item) => item.id === target.dataset.id);
+    if (memory) downloadMemory(memory);
+    return;
   }
   if (action === "close-modal") {
     state.activeMemoryId = null;

@@ -1,6 +1,7 @@
 const state = {
   memories: [],
   baseMemories: [],
+  videoPosters: {},
   order: [],
   reverseOrder: [],
   sortMode: "chronological",
@@ -541,14 +542,24 @@ function renderActiveFilters() {
   `;
 }
 
+function videoPoster(memory) {
+  const url = state.videoPosters[memory.id] || memory.thumbnailUrl || "";
+  return url && url !== memory.mediaUrl && !/\.(mp4|mov|m4v|webm)(?:[?#]|$)/i.test(url) ? url : "";
+}
+
+function renderMediaPreview(memory) {
+  if (memory.type === "video" && !videoPoster(memory)) {
+    const url = memory.mediaUrl.split("#")[0] + "#t=0.1";
+    return `<video src="${escapeHtml(url)}" muted playsinline preload="metadata" aria-hidden="true"></video>`;
+  }
+  return `<img src="${escapeHtml(memory.type === "video" ? videoPoster(memory) : memory.mediaUrl)}" alt="" loading="lazy">`;
+}
+
 function renderCard(memory) {
-  const image = memory.type === "video"
-    ? memory.thumbnailUrl
-    : memory.mediaUrl;
   return `
     <button class="memory-card ${memory.type === "video" ? "video" : ""}" type="button" data-action="open-memory" data-id="${escapeHtml(memory.id)}">
       <div class="media-frame">
-        <img src="${escapeHtml(image)}" alt="" loading="lazy">
+        ${renderMediaPreview(memory)}
         ${memory.type === "video" ? `<div class="play-badge"><span>${icon("play")}</span></div>` : ""}
         <div class="grid-date">${escapeHtml(memory.date)}</div>
       </div>
@@ -649,7 +660,7 @@ function renderModal() {
         </div>
         <div class="modal-media">
           ${memory.type === "video"
-            ? `<video class="modal-video" src="${escapeHtml(memory.mediaUrl)}" poster="${escapeHtml(memory.thumbnailUrl || "")}" preload="metadata" playsinline data-action="toggle-video-play"></video>`
+            ? `<div class="modal-video-stage"><video class="modal-video" src="${escapeHtml(memory.mediaUrl)}" poster="${escapeHtml(videoPoster(memory))}" preload="metadata" playsinline controls></video><button class="video-play" type="button" data-action="play-modal-video" aria-label="播放视频" title="播放视频">${icon("play")}</button></div>`
             : `<img src="${escapeHtml(memory.mediaUrl)}" alt="${escapeHtml(memory.description)}">`}
         </div>
         <div class="modal-bottom-nav">
@@ -868,11 +879,10 @@ function renderMemoryList() {
 }
 
 function renderAdminMemoryItem(memory) {
-  const image = memory.type === "video" ? memory.thumbnailUrl || memory.mediaUrl : memory.mediaUrl;
   return `
     <article class="admin-memory-item">
       <div class="admin-thumb">
-        <img src="${escapeHtml(image)}" alt="">
+        ${renderMediaPreview(memory)}
         ${memory.type === "video" ? `<span class="admin-video-badge">${icon("play")}</span>` : ""}
       </div>
       <div class="admin-memory-copy">
@@ -893,7 +903,7 @@ function renderEditModal() {
   if (!memory) return "";
   const draft = state.admin.editDraft || memory;
   const media = memory.type === "video"
-    ? `<video src="${escapeHtml(memory.mediaUrl)}" poster="${escapeHtml(memory.thumbnailUrl || "")}" controls></video>`
+    ? `<video src="${escapeHtml(memory.mediaUrl)}" poster="${escapeHtml(videoPoster(memory))}" controls playsinline></video>`
     : `<img src="${escapeHtml(memory.mediaUrl)}" alt="">`;
   return `
     <div class="edit-overlay">
@@ -1040,13 +1050,10 @@ document.addEventListener("click", (event) => {
       render();
     }
   }
-  if (action === "toggle-video-play") {
+  if (action === "play-modal-video") {
     event.preventDefault();
-    if (target.paused) {
-      target.play().catch(() => {});
-    } else {
-      target.pause();
-    }
+    const video = target.closest(".modal-video-stage")?.querySelector("video");
+    video?.play().catch(() => makeToast("视频未能播放，请重试或下载后播放", "error"));
     return;
   }
   if (action === "export-admin") {
@@ -1228,6 +1235,14 @@ document.addEventListener("click", (event) => {
   }
 });
 
+for (const name of ["play", "pause", "ended"]) {
+  document.addEventListener(name, (event) => {
+    if (!event.target?.matches?.(".modal-video")) return;
+    const button = event.target.closest(".modal-video-stage")?.querySelector(".video-play");
+    if (button) button.hidden = !event.target.paused && !event.target.ended;
+  }, true);
+}
+
 document.addEventListener("input", (event) => {
   const field = event.target?.dataset?.adminField;
   if (field) {
@@ -1367,6 +1382,8 @@ async function init() {
 }
 
 async function reloadMemories() {
+  const posters = await fetch(`data/video-posters.json?refresh=${Date.now()}`, { cache: "no-store" }).catch(() => null);
+  state.videoPosters = posters?.ok ? await posters.json() : {};
   await loadAdminSession();
   let response = await fetch("/api/memories").catch(() => null);
   if (response?.ok) {

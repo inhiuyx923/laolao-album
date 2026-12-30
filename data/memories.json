@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T16:34:01.353Z",
+  "generatedAt": "2026-12-30T17:05:55.535Z",
   "source": "working",
   "memories": [
     {
@@ -2286,7 +2286,7 @@
       "id": "local:1798646899977_0eno5k",
       "url": "media/uploads/1798646899948_i80494_83fc775cda0dd28949b733a241f4142a.mp4",
       "mediaUrl": "media/uploads/1798646899948_i80494_83fc775cda0dd28949b733a241f4142a.mp4",
-      "thumbnailUrl": "media/uploads/1798646899948_i80494_83fc775cda0dd28949b733a241f4142a.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/2a32e6567a17d7c7816f9580.jpg",
       "date": "2023年9月15日",
       "type": "video",
       "members": [
@@ -2302,7 +2302,7 @@
       "id": "local:1798647902774_6ooce4",
       "url": "media/uploads/1798647902745_itl60s_32471106ff0f0f9880cd44a7ef78214c.mp4",
       "mediaUrl": "media/uploads/1798647902745_itl60s_32471106ff0f0f9880cd44a7ef78214c.mp4",
-      "thumbnailUrl": "media/uploads/1798647902745_itl60s_32471106ff0f0f9880cd44a7ef78214c.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/27f3fef2800df348e0ebc19e.jpg",
       "date": "2023年9月20日",
       "type": "video",
       "members": [
@@ -2318,7 +2318,7 @@
       "id": "local:1798647959087_xb7h2z",
       "url": "media/uploads/1798647959059_gfhf7e_cc2ad60752a9c52d1d1c296313850804.mp4",
       "mediaUrl": "media/uploads/1798647959059_gfhf7e_cc2ad60752a9c52d1d1c296313850804.mp4",
-      "thumbnailUrl": "media/uploads/1798647959059_gfhf7e_cc2ad60752a9c52d1d1c296313850804.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/3712b16e983c42dc4f72070b.jpg",
       "date": "2023年11月17日",
       "type": "video",
       "members": [
@@ -2334,7 +2334,7 @@
       "id": "local:1798648013598_a32jgb",
       "url": "media/uploads/1798648013588_3j4du9_1fd45a2bc8f6b7f1e81ab0c60e7307d1.mp4",
       "mediaUrl": "media/uploads/1798648013588_3j4du9_1fd45a2bc8f6b7f1e81ab0c60e7307d1.mp4",
-      "thumbnailUrl": "media/uploads/1798648013588_3j4du9_1fd45a2bc8f6b7f1e81ab0c60e7307d1.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/f70ec8d63a914997a779c306.jpg",
       "date": "2023年11月17日",
       "type": "video",
       "members": [
@@ -2350,7 +2350,7 @@
       "id": "local:1798648073485_fjgo5v",
       "url": "media/uploads/1798648073459_zlac97_2aab7cd52eace17e115a34817bec5514.mp4",
       "mediaUrl": "media/uploads/1798648073459_zlac97_2aab7cd52eace17e115a34817bec5514.mp4",
-      "thumbnailUrl": "media/uploads/1798648073459_zlac97_2aab7cd52eace17e115a34817bec5514.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/517d4176e50f2d61c36f4f28.jpg",
       "date": "2023年11月29日",
       "type": "video",
       "members": [
@@ -2366,7 +2366,7 @@
       "id": "local:1798648116166_48kwpt",
       "url": "media/uploads/1798648116154_n3vnek_147fe0792493ad8bf7d2483daa387df0.mp4",
       "mediaUrl": "media/uploads/1798648116154_n3vnek_147fe0792493ad8bf7d2483daa387df0.mp4",
-      "thumbnailUrl": "media/uploads/1798648116154_n3vnek_147fe0792493ad8bf7d2483daa387df0.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/2358d6d8c00cd86655350872.jpg",
       "date": "2023年11月29日",
       "type": "video",
       "members": [
@@ -2382,7 +2382,7 @@
       "id": "local:1798648166335_ziubrw",
       "url": "media/uploads/1798648166322_2gaw7d_5b86d0f95b22ffc1643cae28f0b03565.mp4",
       "mediaUrl": "media/uploads/1798648166322_2gaw7d_5b86d0f95b22ffc1643cae28f0b03565.mp4",
-      "thumbnailUrl": "media/uploads/1798648166322_2gaw7d_5b86d0f95b22ffc1643cae28f0b03565.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/5f4d3983269dbdcbbcaf42ac.jpg",
       "date": "2023年12月4号",
       "type": "video",
       "members": [
@@ -2398,7 +2398,7 @@
       "id": "local:1798648209040_44otl0",
       "url": "media/uploads/1798648209028_80085g_eade818fda912166bc268eaa407bdaff.mp4",
       "mediaUrl": "media/uploads/1798648209028_80085g_eade818fda912166bc268eaa407bdaff.mp4",
-      "thumbnailUrl": "media/uploads/1798648209028_80085g_eade818fda912166bc268eaa407bdaff.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/c6fffda890afb363cb885edf.jpg",
       "date": "2023年12月4日",
       "type": "video",
       "members": [
@@ -2414,7 +2414,7 @@
       "id": "local:1798648252536_23f131",
       "url": "media/uploads/1798648252521_42rld6_ed10add6025667d248afd541f7c781f9.mp4",
       "mediaUrl": "media/uploads/1798648252521_42rld6_ed10add6025667d248afd541f7c781f9.mp4",
-      "thumbnailUrl": "media/uploads/1798648252521_42rld6_ed10add6025667d248afd541f7c781f9.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/bfd69fab35a2012c1aca714e.jpg",
       "date": "2023年12月19日",
       "type": "video",
       "members": [
@@ -2430,7 +2430,7 @@
       "id": "local:1798648320468_y3zppa",
       "url": "media/uploads/1798648320461_r3xquf_d1fd976d1ed5d54912f203f087410ad1.mp4",
       "mediaUrl": "media/uploads/1798648320461_r3xquf_d1fd976d1ed5d54912f203f087410ad1.mp4",
-      "thumbnailUrl": "media/uploads/1798648320461_r3xquf_d1fd976d1ed5d54912f203f087410ad1.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/23463c2d6f803244b46e3e0a.jpg",
       "date": "2023年12月20日",
       "type": "video",
       "members": [
@@ -2446,7 +2446,7 @@
       "id": "local:1798648372251_re45uw",
       "url": "media/uploads/1798648372230_th28zx_ba7849331307b88daa66ad61c0d8cdd0.mp4",
       "mediaUrl": "media/uploads/1798648372230_th28zx_ba7849331307b88daa66ad61c0d8cdd0.mp4",
-      "thumbnailUrl": "media/uploads/1798648372230_th28zx_ba7849331307b88daa66ad61c0d8cdd0.mp4",
+      "thumbnailUrl": "media/generated-thumbnails/917d1d30e5d7960ed2a1db16.jpg",
       "date": "2025年8月20号",
       "type": "video",
       "members": [

@@ -1383,7 +1383,7 @@ async function reloadMemories() {
     return;
   }
 
-  response = await fetch("data/memories.json");
+  response = await fetch(`data/memories.json?refresh=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) {
       throw new Error("无法读取相册数据");
     }
